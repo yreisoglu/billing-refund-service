@@ -1,0 +1,53 @@
+{
+  "name": "invoice-refunds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "tsc --noEmit -p tsconfig.check.json",
+    "build": "tsc",
+    "schema": "node --env-file=.env dist/scripts/schema.js",
+    "seed": "node --env-file=.env dist/scripts/seed.js",
+    "start": "node --env-file-if-exists=.env dist/src/server.js",
+    "demo": "node --env-file=.env dist/scripts/demo.js",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "verify": "npm run format:check && npm run lint && npm run check && npm run build && npm test",
+    "verify:local": "npm run db:up && npm run verify"
+  },
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.0",
+    "pino": "^10.4.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.15.0",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "3.10.3",
+    "supertest": "^7.3.2",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^4.1.12"
+  }
+}

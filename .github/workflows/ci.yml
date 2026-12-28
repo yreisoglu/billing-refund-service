@@ -1,0 +1,27 @@
+name: Verify refunds
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: setup
+        run: npm run setup
+      - run: npm run db:up
+      - run: npm run verify
+      - name: Exercise the built API with a fresh database
+        env:
+          PGDATABASE: refund_demo
+          PORT: '3000'
+        run: bash scripts/ci-demo.sh
+      - run: npm audit --omit=dev --audit-level=high
+      - if: always() && steps.setup.outcome == 'success'
+        run: docker compose down --volumes
