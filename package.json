@@ -27,7 +27,7 @@
     "verify:local": "npm run db:up && npm run verify"
   },
   "dependencies": {
-    "argon2": "^0.44.0",
+    "argon2": "^0.45.3",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.16.0",
